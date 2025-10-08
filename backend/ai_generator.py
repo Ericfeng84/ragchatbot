@@ -29,8 +29,13 @@ All responses must be:
 Provide only the direct answer to what was asked.
 """
     
-    def __init__(self, api_key: str, model: str):
-        self.client = anthropic.Anthropic(api_key=api_key)
+    def __init__(self, api_key: str, model: str, base_url: str = None):
+        # 构建客户端参数
+        client_params = {"api_key": api_key}
+        if base_url:
+            client_params["base_url"] = base_url
+        
+        self.client = anthropic.Anthropic(**client_params)
         self.model = model
         
         # Pre-build base API parameters

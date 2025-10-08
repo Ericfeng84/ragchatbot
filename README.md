@@ -11,7 +11,7 @@ This application is a full-stack web application that enables users to query cou
 
 - Python 3.13 or higher
 - uv (Python package manager)
-- An Anthropic API key (for Claude AI)
+- An Anthropic API key or third-party API key (for Claude AI compatible API)
 - **For Windows**: Use Git Bash to run the application commands - [Download Git for Windows](https://git-scm.com/downloads/win)
 
 ## Installation
@@ -29,9 +29,24 @@ This application is a full-stack web application that enables users to query cou
 3. **Set up environment variables**
    
    Create a `.env` file in the root directory:
+   
+   **For official Anthropic API:**
    ```bash
    ANTHROPIC_API_KEY=your_anthropic_api_key_here
+   ANTHROPIC_BASE_URL=https://api.anthropic.com
    ```
+   
+   **For third-party API endpoints:**
+   ```bash
+   ANTHROPIC_API_KEY=your_third_party_api_key_here
+   ANTHROPIC_BASE_URL=https://your-third-party-api-endpoint.com
+   ```
+   
+   **Configuration Options:**
+   - `ANTHROPIC_API_KEY`: Your API key for Anthropic or third-party service
+   - `ANTHROPIC_BASE_URL`: API endpoint URL (optional, defaults to official Anthropic API)
+   
+   The system supports both official Anthropic API and third-party Anthropic-compatible API endpoints, providing flexibility for different deployment scenarios.
 
 ## Running the Application
 
