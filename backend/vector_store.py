@@ -89,6 +89,10 @@ class VectorStore:
         # Use provided limit or fall back to configured max_results
         search_limit = limit if limit is not None else self.max_results
         
+        # Ensure search_limit is a positive integer
+        if search_limit <= 0:
+            search_limit = 5  # Default fallback
+        
         try:
             results = self.course_content.query(
                 query_texts=[query],
